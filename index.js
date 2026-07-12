@@ -46,3 +46,22 @@ for (let i = 1; i < rows.length; i++) {   // start at 1 to SKIP the heading row
 }
 
 console.log(people);
+
+
+// Part 4: Sorting and manipulating
+
+people.pop();  
+
+people.splice(1, 0, { id: "48", name: "Barry", occupation: "Runner", age: "25" });
+
+people.push({ id: "7", name: "Bilbo", occupation: "None", age: "111" });
+
+console.log(people);  
+
+// Average age, using a loop
+let totalAge = 0;
+for (const person of people) {
+  totalAge += Number(person.age); 
+}
+const averageAge = totalAge / people.length;
+console.log("Average age:", averageAge);
