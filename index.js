@@ -1,5 +1,4 @@
 // Parts 1 & 2: Refactored CSV parser
-
 let data = "ID,Name,Occupation,Age\n42,Bruce,Knight,41\n57,Bob,Fry Cook,19\n63,Blaine,Quiz Master,58\n98,Bill,Doctor's Assistant,26";
 
 let rows = [];   // the parent array — each element will be one row array
@@ -30,7 +29,6 @@ console.log("Columns per row:", numColumns);
 
 
 // Part 3: Transform rows into objects 
-
 const headings = rows[0];  // ["ID", "Name", "Occupation", "Age"]
 let people = [];           // will hold one object per data row
 
@@ -49,7 +47,6 @@ console.log(people);
 
 
 // Part 4: Sorting and manipulating
-
 people.pop();  
 
 people.splice(1, 0, { id: "48", name: "Barry", occupation: "Runner", age: "25" });
@@ -65,3 +62,14 @@ for (const person of people) {
 }
 const averageAge = totalAge / people.length;
 console.log("Average age:", averageAge);
+
+
+// Part 5: Objects to CSV string
+let csvOutput = headings.join(",");  
+
+for (const person of people) {
+  const values = Object.values(person); 
+  csvOutput += "\n" + values.join(","); 
+}
+
+console.log(csvOutput);
