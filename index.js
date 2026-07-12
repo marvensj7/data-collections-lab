@@ -27,3 +27,22 @@ const numColumns = rows[0].length;
 
 console.log(rows);
 console.log("Columns per row:", numColumns);
+
+
+// Part 3: Transform rows into objects 
+
+const headings = rows[0];  // ["ID", "Name", "Occupation", "Age"]
+let people = [];           // will hold one object per data row
+
+for (let i = 1; i < rows.length; i++) {   // start at 1 to SKIP the heading row
+  let obj = {};
+
+  for (let j = 0; j < numColumns; j++) {
+    const key = headings[j].toLowerCase(); // ID to id
+    obj[key] = rows[i][j];                
+  }
+
+  people.push(obj);
+}
+
+console.log(people);
