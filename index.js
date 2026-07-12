@@ -1,0 +1,29 @@
+// Parts 1 & 2: Refactored CSV parser
+
+let data = "ID,Name,Occupation,Age\n42,Bruce,Knight,41\n57,Bob,Fry Cook,19\n63,Blaine,Quiz Master,58\n98,Bill,Doctor's Assistant,26";
+
+let rows = [];   // the parent array — each element will be one row array
+let row = [];    // cells collected for the current row
+let cell = "";   // characters of the cell we're building
+
+for (const char of data) {
+  if (char === ",") {
+    row.push(cell);
+    cell = "";
+  } else if (char === "\n") {
+    row.push(cell);
+    rows.push(row);   // CHANGED: store the row instead of logging it
+    row = [];
+    cell = "";
+  } else {
+    cell += char;
+  }
+}
+row.push(cell);   
+rows.push(row);   
+
+// The number of columns, calculated dynamically from the heading row
+const numColumns = rows[0].length;
+
+console.log(rows);
+console.log("Columns per row:", numColumns);
